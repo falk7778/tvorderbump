@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Visual de Isolamento CKV — Recuperação de Telas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --navy: #0f172a;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 48px; }
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 20px;
+      border-bottom: 3px solid #f59e0b;
+    }
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 18px; }
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.9rem); font-weight: 900; margin-bottom: 4px; }
+    .sub { color: #cbd5e1; font-size: 0.92rem; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+    .card { background: var(--card); border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05); margin-top: 20px; }
+    .card h2 { font-size: 1.08rem; font-weight: 900; margin-bottom: 10px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .pinout-box {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .flat-strip {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 4px;
+      margin: 14px 0;
+      background: #1e293b;
+      padding: 12px 10px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+    }
+    .pin {
+      height: 54px;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 4px;
+      font-size: 0.58rem;
+      font-weight: 800;
+      background: #94a3b8;
+      color: #0f172a;
+      position: relative;
+    }
+    .pin.ckv {
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+    }
+    .pin.ckv::after {
+      content: "KAPTON";
+      position: absolute;
+      top: 4px;
+      font-size: 0.45rem;
+      background: rgba(15, 23, 42, 0.7);
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    .pin.pwr { background: #3b82f6; color: #fff; }
+    .step-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 11px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .step-item input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--green); flex-shrink: 0; }
+    .step-item.done { background: var(--green-soft); border-color: #bbf7d0; }
+    .warn-box {
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      color: #78350f;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.86rem;
+      margin-top: 12px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { background: #f8fafc; font-size: 0.74rem; text-transform: uppercase; color: var(--muted); }
+    @media (max-width: 760px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .flat-strip { grid-template-columns: repeat(6, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <span class="badge">Order Bump #1 • Recuperação de Display</span>
+      <h1>Manual Visual de Isolamento CKV &amp; Recuperação de Telas</h1>
+      <p class="sub">Aprenda a identificar o lado em curto, mapear os sinais CKV/STVP e isolar corretamente com fita Kapton para eliminar imagem duplicada, trêmula ou linhas horizontais.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Mapa Interativo de Pinagem por Painel -->
+    <section class="card">
+      <h2>1. Simulador Visual de Pinagem no Cabo Flat (Onde Colar a Fita Kapton)</h2>
+      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:14px;">Selecione o padrão da TV na bancada para visualizar as vias típicas de clock vertical (em dourado):</p>
+
+      <div class="tabs" id="panelTabs">
+        <button type="button" class="tab-btn active" data-panel="samsung_tcon">Samsung c/ T-Con (UN / NU / RU)</button>
+        <button type="button" class="tab-btn" data-panel="samsung_notcon">Samsung Sem T-Con (TU / AU / BU)</button>
+        <button type="button" class="tab-btn" data-panel="lg_boe">LG / BOE (43&quot; a 55&quot; Duplo Flat)</button>
+        <button type="button" class="tab-btn" data-panel="tcl_csot">TCL / Philco / Painel CSOT</button>
+      </div>
+
+      <div class="pinout-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <strong id="panelName" style="font-size:0.98rem;"></strong>
+          <span id="panelPinsInfo" style="font-size:0.78rem;color:#fde68a;font-weight:700;"></span>
+        </div>
+        <div class="flat-strip" id="flatStrip"></div>
+        <p id="panelHint" style="font-size:0.84rem;color:#cbd5e1;line-height:1.5;"></p>
+      </div>
+
+      <div class="warn-box">
+        <strong>⚠️ Regra de Ouro do Isolamento:</strong> Nunca isole as vias de <code>12V</code>, <code>AVDD</code> ou <code>VCOM</code> achando que são CKV. Os pinos CKV/CKVB/STVP geralmente ficam agrupados em 4 a 8 trilhas vizinhas em uma das extremidades do flat da T-Con.
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <!-- Passo a passo de Bancada -->
+      <section class="card" style="margin-top:0;">
+        <h2>2. Método Seguro em 6 Passos (Teste Lado A / Lado B)</h2>
+        <div id="ckvSteps">
+          <label class="step-item"><input type="checkbox" /><span><strong>Passo 1:</strong> Desligue a TV da tomada antes de soltar ou encaixar qualquer cabo flat (evita queimar o CI da T-Con).</span></label>
+          <label class="step-item"><input type="checkbox" /><span><strong>Passo 2:</strong> Solte apenas o flat do <strong>Lado Esquerdo</strong> da T-Con e ligue a TV. Observe a metade direita da tela.</span></label>
+          <label class="step-item"><input type="checkbox" /><span><strong>Passo 3:</strong> Desligue da tomada, reconecte o esquerdo e solte apenas o <strong>Lado Direito</strong>. Ligue e observe a metade esquerda.</span></label>
+          <label class="step-item"><input type="checkbox" /><span><strong>Passo 4:</strong> O lado que, ao ser desconectado, faz a outra metade ficar 100% nítida (sem duplicar nem tremer) é o <strong>LADO EM CURTO</strong>.</span></label>
+          <label class="step-item"><input type="checkbox" /><span><strong>Passo 5:</strong> Recorte uma tirinha de fita Kapton (2mm a 4mm) e isole apenas o grupo de trilhas CKV/CKVB/STVP do lado defeituoso.</span></label>
+          <label class="step-item"><input type="checkbox" /><span><strong>Passo 6:</strong> Ligue e teste por 20 minutos verificando se não há linhas finas residuais e se o CI DC-DC da T-Con está em temperatura normal.</span></label>
+        </div>
+      </section>
+
+      <!-- Tabela de Sinais e Resistências -->
+      <section class="card" style="margin-top:0;">
+        <h2>3. Como Confirmar o Curto no Multímetro (Sem Abrir o Vidro)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sigla na Régua</th>
+                <th>Estado Normal (TV desligada)</th>
+                <th>Indício de Curto Interno</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>CKV1 ↔ CKV2</strong></td><td>Resistência alta (&gt; 10 kΩ)</td><td>Curto ou baixa resistência (&lt; 200 Ω)</td></tr>
+              <tr><td><strong>CKVB1 ↔ GND</strong></td><td>Não bipa na continuidade</td><td>Bipa ou marca fuga para VGL/GND</td></tr>
+              <tr><td><strong>VGH</strong></td><td>Ao ligar: +26V a +30V fixos</td><td>Cai para 0V–8V ou fica pulsando</td></tr>
+              <tr><td><strong>STVP</strong></td><td>Impedância alta para GND</td><td>Fuga puxando o gate driver</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="warn-box" style="background:var(--blue-soft);border-color:var(--blue-border);color:#1e3a8a;">
+          <strong>💡 Dica para TVs Samsung TU/AU sem T-Con:</strong> Como só existe 1 cabo flat largo entre a Main Board e a régua V-Con, a metade esquerda e direita ficam divididas nas duas extremidades desse único flat (lado esquerdo do flat = metade A, lado direito = metade B).
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const PANELS = {
+      samsung_tcon: {
+        name: "Samsung com T-Con Dedicada (2 Flats para a Régua)",
+        info: "Isole 4 a 6 vias na ponta externa do flat defeituoso",
+        pins: [
+          { label: "GND", type: "normal" },
+          { label: "CKV1", type: "ckv" },
+          { label: "CKV2", type: "ckv" },
+          { label: "CKVB1", type: "ckv" },
+          { label: "CKVB2", type: "ckv" },
+          { label: "STVP", type: "ckv" },
+          { label: "VGL", type: "pwr" },
+          { label: "VGH", type: "pwr" },
+          { label: "D0", type: "normal" },
+          { label: "D1", type: "normal" },
+          { label: "AVDD", type: "pwr" },
+          { label: "VCOM", type: "pwr" }
+        ],
+        hint: "Colando uma tira fina de fita Kapton (aprox. 3mm) cobrindo as vias CKV1, CKV2, CKVB1, CKVB2 e STVP na ponta do cabo flat do lado defeituoso, você interrompe a fuga para dentro do vidro e mantém o outro lado funcionando normalmente."
+      },
+      samsung_notcon: {
+        name: "Samsung Sem T-Con (Séries TU7000 / TU8000 / AU7700)",
+        info: "Flat único largo — trilhas espelhadas nas bordas",
+        pins: [
+          { label: "CKV1", type: "ckv" },
+          { label: "CKV2", type: "ckv" },
+          { label: "CKV3", type: "ckv" },
+          { label: "CKVB", type: "ckv" },
+          { label: "STV", type: "ckv" },
+          { label: "VGH", type: "pwr" },
+          { label: "VGL", type: "pwr" },
+          { label: "LVDS", type: "normal" },
+          { label: "LVDS", type: "normal" },
+          { label: "GND", type: "normal" },
+          { label: "12V", type: "pwr" },
+          { label: "12V", type: "pwr" }
+        ],
+        hint: "Nas séries TU/AU que ficam reiniciando no logo ou com tela preta/duplicada, comece isolando entre os pinos 3 e 11 de uma das bordas do flat largo (nunca cubra os pinos de 12V!). Se não resolver de um lado, tire a fita e teste a borda oposta."
+      },
+      lg_boe: {
+        name: "LG / Painéis BOE e LG Display (43\" a 55\")",
+        info: "Geralmente pinos 1 a 8 ou últimos 8 pinos do flat T-Con",
+        pins: [
+          { label: "12V", type: "pwr" },
+          { label: "GND", type: "normal" },
+          { label: "VCOM", type: "pwr" },
+          { label: "AVDD", type: "pwr" },
+          { label: "G1", type: "normal" },
+          { label: "G2", type: "normal" },
+          { label: "CLK1", type: "ckv" },
+          { label: "CLK2", type: "ckv" },
+          { label: "CLK3", type: "ckv" },
+          { label: "CLK4", type: "ckv" },
+          { label: "VST", type: "ckv" },
+          { label: "VGH", type: "pwr" }
+        ],
+        hint: "Em painéis LG/BOE, os sinais costumam vir marcados na serigrafia da V-Con como CLK1..CLK6 e VST. Isole apenas os sinais CLK/VST do lado em curto; caso apareçam finas linhas horizontais, diminua a largura da fita deixando 1 ou 2 CLKs ligados."
+      },
+      tcl_csot: {
+        name: "TCL / Philco / Semp (Painéis CSOT)",
+        info: "Trilhas CK1..CK4 + STV na lateral do flat",
+        pins: [
+          { label: "AVDD", type: "pwr" },
+          { label: "VGH", type: "pwr" },
+          { label: "VGL", type: "pwr" },
+          { label: "CK1", type: "ckv" },
+          { label: "CK2", type: "ckv" },
+          { label: "CK3", type: "ckv" },
+          { label: "CK4", type: "ckv" },
+          { label: "LC1", type: "ckv" },
+          { label: "STV", type: "ckv" },
+          { label: "D0", type: "normal" },
+          { label: "D1", type: "normal" },
+          { label: "GND", type: "normal" }
+        ],
+        hint: "Painéis CSOT permitem também remover os resistores SMD de 0Ω na linha de CK1..CK4 em vez de colar fita — porém a fita Kapton é reversível em 5 segundos caso o curto esteja no outro lado."
+      }
+    };
+
+    function renderPanel(key) {
+      const p = PANELS[key];
+      document.getElementById("panelName").textContent = p.name;
+      document.getElementById("panelPinsInfo").textContent = p.info;
+      document.getElementById("panelHint").textContent = p.hint;
+      document.getElementById("flatStrip").innerHTML = p.pins
+        .map((pin) => `<div class="pin ${pin.type}"><span>${pin.label}</span></div>`)
+        .join("");
+    }
+
+    document.querySelectorAll("#panelTabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#panelTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderPanel(btn.getAttribute("data-panel"));
+      });
+    });
+
+    document.querySelectorAll("#ckvSteps input").forEach((cb) => {
+      cb.addEventListener("change", () => cb.closest(".step-item").classList.toggle("done", cb.checked));
+    });
+
+    renderPanel("samsung_tcon");
+  </script>
+</body>
+</html>
